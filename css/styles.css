@@ -1634,6 +1634,10 @@ html.dark-mode body.modern-theme a.icon-github .img-link {
     filter: invert(1);
 }
 
+html.dark-mode body.modern-theme a.icon-cv .img-link {
+    content: url('../assets/images/img-resume-light.png');
+}
+
 /* ===== Archive banner right group ===== */
 .archive-banner-right {
     display: flex;
