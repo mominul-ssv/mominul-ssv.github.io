@@ -1,0 +1,550 @@
+\documentclass[10pt, letterpaper]{article}
+
+% Packages:
+\usepackage[
+        ignoreheadfoot, % set margins without considering header and footer
+        top=1.7cm, % seperation between body and page edge from the top
+        bottom=1.9cm, % seperation between body and page edge from the bottom
+        left=1.7cm, % seperation between body and page edge from the left
+        right=1.7cm, % seperation between body and page edge from the right
+        footskip=0.8 cm, % seperation between body and footer
+        % showframe % for debugging 
+    ]{geometry} % for adjusting page geometry
+\usepackage[explicit]{titlesec} % for customizing section titles
+\usepackage{tabularx} % for making tables with fixed width columns
+\usepackage[dvipsnames]{xcolor} % for coloring text
+% default
+\definecolor{primaryColor}{RGB}{51, 51, 51}     % 80% gray
+\definecolor{urlColor}{RGB}{0, 102, 204}       % Professional Blue (links only)
+\definecolor{accentColor}{RGB}{0, 103, 71}     % Tulane Green
+\definecolor{secondaryColor}{RGB}{20, 20, 20}  % near black for body text
+\definecolor{rankPurple}{RGB}{112, 48, 160}
+\definecolor{quartileGreen}{RGB}{0, 115, 65}
+
+% default
+% \definecolor{primaryColor}{RGB}{0, 0, 0} 
+% \definecolor{urlColor}{RGB}{0, 0, 255} 
+% \definecolor{secondaryColor}{RGB}{0, 0, 0} 
+
+\usepackage{etoolbox}
+\usepackage{enumitem} % for customizing lists
+\usepackage{fontawesome5} % for using icons
+\usepackage{amsmath} % for math
+\usepackage[
+    pdftitle={Mominul Islam's CV},
+    pdfauthor={Mominul Islam},
+    colorlinks=true,
+    urlcolor=urlColor
+]{hyperref} % for links, metadata and bookmarks
+\usepackage[pscoord]{eso-pic} % for floating text on the page
+\usepackage{calc} % for calculating lengths
+% \usepackage{bookmark} % for bookmarks
+\usepackage{lastpage} % for getting the total number of pages
+\usepackage[sfdefault,light]{FiraSans}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage[most]{tcolorbox}
+
+% Some settings:
+\pagestyle{empty} % no header or footer
+\setcounter{secnumdepth}{0} % no section numbering
+\setlength{\parindent}{0pt} % no indentation
+\setlength{\topskip}{0pt} % no top skip
+\makeatletter
+\let\ps@customFooterStyle\ps@plain % Copy the plain style to customFooterStyle
+\patchcmd{\ps@customFooterStyle}{\thepage}{
+    \color{gray}\textit{\small Page \thepage{} of \pageref*{LastPage}}
+}{}{} % replace number by desired string
+\makeatother
+\pagestyle{customFooterStyle}
+
+\titleformat{\section}{
+        \normalsize\color{primaryColor}
+    }{
+    }{
+    }{
+        {\color{black}\rule[-2pt]{2.5pt}{9pt}}\hspace{6pt}{\color{black!55}\textls[220]{\MakeUppercase{\textbf{#1}}}}\hspace{0.15cm}{\color{black!20}\titlerule[0.4pt]}\hspace{-0.1cm}
+    }[] % section title formatting
+
+\titlespacing{\section}{
+        % left space:
+        0pt
+    }{
+        % top space:
+        0.3 cm
+    }{
+        % bottom space:
+        0.2 cm
+    } % section title spacing
+
+\newcolumntype{L}[1]{
+    >{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}p{#1}
+} % left-aligned fixed width column type
+\newcolumntype{R}[1]{
+    >{\raggedleft\let\newline\\\arraybackslash\hspace{0pt}}p{#1}
+} % right-aligned fixed width column type
+\newcolumntype{K}[1]{
+    >{\let\newline\\\arraybackslash\hspace{0pt}}X
+} % justified flexible width column type
+\setlength\tabcolsep{-1.5pt} % no space between columns
+\newenvironment{highlights}{
+        \begin{itemize}[
+                topsep=0pt,
+                parsep=0.10 cm,
+                partopsep=0pt,
+                itemsep=0pt,
+                after=\vspace{-1\baselineskip},
+                leftmargin=0.4 cm + 3pt
+            ]
+    }{
+        \end{itemize}
+    } % new environment for highlights
+
+\newenvironment{header}{
+        \setlength{\topsep}{0pt}\par\kern\topsep\centering\color{primaryColor}\linespread{1.5}
+    }{
+        \par\kern\topsep
+    } % new environment for the header
+
+% save the original href command in a new command:
+\let\hrefWithoutArrow\href
+\let\originalTabularx\tabularx
+\let\originalEndTabularx\endtabularx
+
+\renewenvironment{tabularx}{\bgroup\centering\originalTabularx}{\originalEndTabularx\par\egroup}
+
+% For TextEntrys (see https://tex.stackexchange.com/a/600/287984):
+\def\changemargin#1#2{\list{}{\rightmargin#2\leftmargin#1\topsep=0pt\itemsep=0pt\parsep=0pt\parskip=0pt\labelwidth=0pt\itemindent=0pt\labelsep=0pt}\item[]}
+\let\endchangemargin=\endlist 
+
+% Ensure that generate pdf is machine readable/ATS parsable
+\ifdefined\pdfgentounicode\pdfgentounicode=1\fi
+
+% References
+\newcommand{\dualcolumn}[2]{
+    \noindent
+    \begin{minipage}[t]{0.55\linewidth}
+        \begin{itemize}[left=0pt, itemsep=0pt, parsep=0pt, topsep=2pt, label={}]
+            #1
+        \end{itemize}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[t]{0.45\linewidth}
+        \begin{itemize}[left=0pt, itemsep=0pt, parsep=0pt, topsep=2pt, label={}]
+            #2
+        \end{itemize}
+    \end{minipage}
+}
+
+\newcommand{\ibox}[2]{% #1 = score, #2 = label
+  \tcbox[
+    on line,
+    colback=white,
+    colframe=black,
+    arc=10pt,        % <-- corner roundness
+    boxrule=0.4pt,
+    left=2pt,
+    right=2pt,
+    top=2pt,
+    bottom=2pt
+  ]{%
+    \begin{minipage}[c][0.35cm][c]{1.5cm}\centering
+      {\small\textbf{#1}}\\[-1mm]
+      {\small #2}
+    \end{minipage}%
+  }%
+}
+
+% template
+% \begin{tabularx}{\textwidth-0.4 cm-0.13cm}{L{3.6 cm}K{}R{3.5 cm}}
+%     \textbf{}
+%     & 
+%     \textbf{}
+    
+%     \text{}
+
+%     \vspace{0.10 cm}
+%     \text{}
+    
+%     \vspace{0.10 cm}
+%     \begin{minipage}[t]{\linewidth}
+%     \begin{itemize}[left=0.05cm,nosep]  
+%         \item \textit{}
+%         \item \textit{}
+%     \end{itemize}
+%     \end{minipage} 
+%     &             
+% \end{tabularx}
+
+\newcommand{\employerheading}[2]{%
+    \par\vspace{0.15cm}
+    \noindent\hspace*{0.2cm}%
+    \begin{minipage}{\dimexpr\textwidth-0.53cm\relax}
+        \raggedright
+        \textbf{#1}\\
+        #2\par
+        \vspace{0.06cm}
+    \end{minipage}
+    \par\nopagebreak\vspace{0.12cm}
+}
+
+\newcommand{\employerheadingtyped}[4]{%
+    \par\vspace{0.15cm}
+    \noindent\hspace*{0.2cm}%
+    \begin{minipage}{\dimexpr\textwidth-0.53cm\relax}
+        \begin{tabularx}{\linewidth}{X r}
+            \textbf{#1} & {\small\color{black!55}{\faMapPin}\hspace{0.1cm}#4} \\[-3pt]
+            {\small #2} & \\
+        \end{tabularx}
+        \vspace{0.04cm}
+    \end{minipage}
+    \par\nopagebreak\vspace{0.12cm}
+}
+
+\begin{document}
+    \color{secondaryColor}
+
+    \begin{header}
+        \raggedright
+        \fontsize{20 pt}{20 pt}
+        \textbf{Mominul Islam}
+    
+        \vspace{0.2 cm}
+    
+        \normalsize
+        \begin{tabularx}{\textwidth}{@{}X X@{}}
+            % Left Column (Email, Website, Phone)
+            \begin{minipage}[t]{\linewidth}
+            \raggedright
+            \setlength{\baselineskip}{15pt}
+            \mbox{{\faPhone*}\hspace{0.15cm}\small\textbf{(+1) 504 289 7704} \hspace{0.05cm}} \\
+
+            \mbox{{{\faMapMarker*}\hspace{0.23cm}\small \textbf{New Orleans, Louisiana, USA}}}\\
+            
+            \mbox{{\faEnvelope}\hspace{0.1cm} \small
+            \hrefWithoutArrow{mailto:mislam9@tulane.edu}{\texttt{\textbf{mislam9@tulane.edu}}}} 
+                
+            \end{minipage}
+            &
+            % Right Column (Scholar, ORCID, GitHub, LinkedIn)
+            \begin{minipage}[t]{\linewidth}
+                \raggedleft
+                \setlength{\baselineskip}{15pt}
+                
+                \mbox{\hrefWithoutArrow{https://linkedin.com/in/mominul-ssv}{\small https://linkedin.com/in/mominul-ssv $|$ LinkedIn}{\hspace{0.13cm}\faLinkedin \hspace{0.06cm}}} \\
+                \mbox{\hrefWithoutArrow{https://github.com/mominul-ssv}{\small https://github.com/mominul-ssv $|$ GitHub}{\hspace{0.13cm}\faGithub \hspace{0.04cm}}} \\
+                \mbox{\hrefWithoutArrow{https://mominul-ssv.github.io}{\small https://mominul-ssv.github.io $|$ Website}{\hspace{0.13cm}\faGlobe \hspace{0.04cm}}} 
+                
+            \end{minipage}
+        \end{tabularx}
+    \end{header}
+
+    \section{Education}
+
+        \noindent\hspace*{0.2cm}\begin{minipage}{\dimexpr\textwidth-0.4cm\relax}
+            \textbf{Tulane University}\hfill{\small\color{black!55}\faMapPin\hspace{0.1cm}New Orleans, LA, USA}
+            \vspace{0.08cm}
+
+            \begin{tabularx}{\linewidth}{X R{3.5cm}}
+                \hspace{0.3cm}{\small \textbf{PhD} in Computer Science} & \small Aug. 2026 -- Present \\
+            \end{tabularx}
+            \vspace{0.03cm}
+            \begin{itemize}[left=0.5cm,nosep]
+                \item \small Research: Quantum Computing, Software Engineering, Machine Learning
+            \end{itemize}
+        \end{minipage}
+
+        \vspace{0.15cm}
+
+        \noindent\hspace*{0.2cm}\begin{minipage}{\dimexpr\textwidth-0.4cm\relax}
+            \textbf{North South University}\hfill{\small\color{black!55}\faMapPin\hspace{0.1cm}Dhaka, Bangladesh}
+            \vspace{0.08cm}
+
+            \begin{tabularx}{\linewidth}{X R{3.5cm}}
+                \hspace{0.3cm}{\small \textbf{MSc} in Computer Science and Engineering} & \small Sep. 2025 -- Aug. 2026 \\
+            \end{tabularx}
+            \vspace{0.03cm}
+            \begin{itemize}[left=0.5cm,nosep]
+                \item \small CGPA: \textit{3.85/4.00}; 12/30 credits completed; transferred toward PhD at Tulane
+            \end{itemize}
+            \vspace{0.08cm}
+
+            \begin{tabularx}{\linewidth}{X R{3.5cm}}
+                \hspace{0.3cm}{\small \textbf{BSc} in Computer Science and Engineering} & \small Jan. 2019 -- Jun. 2023 \\
+            \end{tabularx}
+            \vspace{0.03cm}
+            \begin{itemize}[left=0.5cm,nosep]
+                \item \small CGPA: \textit{3.86/4.00 ($\approx$Top 2\%)} $|$ Distinction: \textit{Summa Cum Laude}
+            \end{itemize}
+        \end{minipage}
+    
+    \section{Employment History}
+
+        \employerheadingtyped{Tulane University}{Department of Computer Science}{\faMapMarkerAlt}{New Orleans, LA, USA}
+
+        \noindent\hspace*{0.5cm}\begin{minipage}{\dimexpr\textwidth-0.7cm\relax}
+        \begin{tabularx}{\linewidth}{L{3.3 cm}K{}R{3.5 cm}}
+            {\color{black!65}\textbf{Research Assistant}}
+            & $\hookrightarrow$ \small Advisor: Dr. Jiyuan Wang
+            & \small Aug. 2026 - Present
+        \end{tabularx}
+        \end{minipage}\par
+
+        \vspace{0.2cm}
+
+        \employerheadingtyped{North South University}{Department of Electrical and Computer Engineering}{\faMapMarkerAlt}{Dhaka, Bangladesh}
+
+        \noindent\hspace*{0.5cm}\begin{minipage}{\dimexpr\textwidth-0.7cm\relax}
+\begin{tabularx}{\linewidth}{L{3.3 cm}K{}R{3.5 cm}}
+            {\color{black!65}\textbf{Research Assistant}}
+            &
+
+            \text{$\hookrightarrow$ \small Supervisor: Dr. Jilan Samiuddin}
+
+            \text{$\hookrightarrow$ \small Contract: Mar. 2026 - Jun. 2026}
+            &             
+            \small Mar. 2026 -- Jul. 2026
+            
+            \textit{5 months}
+        \end{tabularx}
+\end{minipage}\par
+
+        \vspace{0.2cm}
+
+        \noindent\hspace*{0.5cm}\begin{minipage}{\dimexpr\textwidth-0.7cm\relax}
+\begin{tabularx}{\linewidth}{L{3.3 cm}K{}R{3.5 cm}}
+            {\color{black!65}\textbf{Lab Instructor}}
+
+            {\color{black!65}\textbf{+ GTA}}
+            & 
+
+            \text{$\hookrightarrow$ \small Taught 490+ undergraduate students}
+
+            \text{$\hookrightarrow$ \small Contracts: \footnotesize LI $\rightarrow$ \text{[Summer 2024 - Summer 2025]} $|$ \footnotesize GTA $\rightarrow$ \footnotesize \text{[Fall 2025 - Present]}}
+            &      
+            \small Jul. 2024 -- May 2026
+
+            \textit{1 year 10 months}
+        \end{tabularx}
+\end{minipage}\par
+
+        \vspace{0.2cm}
+
+        \noindent\hspace*{0.5cm}\begin{minipage}{\dimexpr\textwidth-0.7cm\relax}
+\begin{tabularx}{\linewidth}{L{3.3 cm}K{}R{3.5 cm}}
+            {\color{black!65}\textbf{Teaching Assistant}}
+
+            {\color{black!65}\textbf{(GA / UGA)}}
+            & 
+
+            \text{$\hookrightarrow$ \small Mentored 800+ undergraduate students}
+
+            \vspace{0.05cm}
+            \text{$\hookrightarrow$ \small Contracts: \footnotesize Undergraduate Assistant (UGA) $\rightarrow$ [Spring 2022 - Spring 2023]}
+            
+            \text{ \hspace{2.79cm} \footnotesize Graduate Assistant (GA)  $\rightarrow$ [Summer 2023 - Spring 2024]}
+
+            &
+            \small Feb. 2022 -- Jun. 2024
+            
+            \textit{2 years 4 months}
+        \end{tabularx}
+\end{minipage}\par
+
+        \vspace{0.2cm}
+
+        \employerheadingtyped{Primeasia University}{Department of Computer Science}{\faMapMarkerAlt}{Dhaka, Bangladesh}
+
+        \noindent\hspace*{0.5cm}\begin{minipage}{\dimexpr\textwidth-0.7cm\relax}
+\begin{tabularx}{\linewidth}{L{3.3 cm}K{}R{3.5 cm}}
+            {\color{black!65}\textbf{Lecturer}}
+            &
+
+            \text{$\hookrightarrow$ \small Taught 130+ undergraduate students}
+            &             
+            \small Oct. 2024 -- Jul. 2025
+            
+            \textit{9 months}
+        \end{tabularx}
+\end{minipage}\par
+
+        \employerheadingtyped{Beximco Communications Limited}{Business Systems}{\faMapMarkerAlt}{Dhaka, Bangladesh}
+
+        \noindent\hspace*{0.5cm}\begin{minipage}{\dimexpr\textwidth-0.7cm\relax}
+\begin{tabularx}{\linewidth}{L{3.3 cm}K{}R{3.5 cm}}
+            {\color{black!65}\textbf{Intern}}
+            &
+
+            \begin{minipage}[t]{\linewidth}
+            \begin{itemize}[left=0.3cm,nosep]
+                \item \small\textit{ERP data verification \& migration (Python); UI testing for web applications.}
+                \item \small\textit{Maintained project tracker for ongoing project development.}
+            \end{itemize}
+            \end{minipage}
+
+            &       
+            \small Mar. 2024 -- Jun. 2024
+            
+            \textit{3 months}
+        \end{tabularx}
+\end{minipage}\par
+
+    \vspace{0.2cm}
+
+\section{Publications}
+
+\begin{tabularx}{\textwidth-0.4cm-0.13cm}{X r}
+\faBook\hspace{0.2cm}\normalsize\textit{\textbf{Conferences and Workshop}}
+& \small Citations: 67 $|$ \hrefWithoutArrow{https://scholar.google.com/citations?hl=en\&user=KNNbmSoAAAAJ}{Google Scholar}\hspace{0.1cm}\faGraduationCap
+\end{tabularx}\vspace{0.15cm}
+\begin{tabularx}{\textwidth-0.25cm-0.13cm}{@{}p{0.05\textwidth}X@{}}
+\textbf{[1]} & \small I. M. Saad, \textbf{\underline{M. Islam}}, S. Z. Ridoy, M. M. Ahsan, A. T. Wasi, \textit{SEISMOS: A Statistical Signal Detection Framework for Semantic Chunking}. \textbf{NeurIPS}, 2026. [\textbf{A*}] [\href{https://openreview.net/forum?id=MiRf0wVbnB}{Paper}] [\href{https://github.com/SEISMOS-sc/SEISMOS-sc}{Code}] [\href{https://seismos-sc.github.io/}{Project}] [\href{https://neurips.cc/media/PosterPDFs/NeurIPS\%202026/153238.png?t=1794821033.692485}{Poster}]
+\end{tabularx}\vspace{0.15cm}
+\begin{tabularx}{\textwidth-0.25cm-0.13cm}{@{}p{0.05\textwidth}X@{}}
+\textbf{[2]} & \small M. A. Hasan, I. M. Saad, \textbf{\underline{M. Islam}}, \textit{Architecture-Induced Rank Reversal in Out-of-Distribution Detection}. \textbf{NeurIPS Workshop TAE}, 2026. [\href{https://openreview.net/forum?id=FPywdDJNDu}{Paper}]
+\end{tabularx}\vspace{0.15cm}
+
+\begin{tabularx}{\textwidth-0.4cm-0.13cm}{X}\faFlask\hspace{0.2cm}\normalsize\textit{\textbf{Submissions and Manuscripts Under Review}}\end{tabularx}\vspace{0.15cm}
+
+\begin{tabularx}{\textwidth-0.25cm-0.13cm}{@{}p{0.05\textwidth}X@{}}
+\textbf{[1]} & \small I. M. Saad, M. N. B. Sibly, \textbf{\underline{M. Islam}}, M. A. Pavel, N. Tasnim, \textit{FULCRUM: Option-Contrastive Frame Selection for Long-Video Understanding}. \textbf{ICLR}, 2027. [\textbf{A*}] [Under Review] [\href{https://openreview.net/forum?id=gSPRBHuGCc}{OpenReview}]
+\end{tabularx}\vspace{0.15cm}
+
+\begin{tabularx}{\textwidth-0.25cm-0.13cm}{@{}p{0.05\textwidth}X@{}}
+\textbf{[2]} & \small \textbf{\underline{M. Islam}}, H. Zhu, Z. Yang, Z. Qi, S. He, J. Wang, Q. Zhang, \textit{AnoKato: A Real-Capture Dataset for Geometric Perception Beyond the Upright Camera}. \textbf{CVPR}, 2027. [\textbf{A*}] [Under Review]
+\end{tabularx}\vspace{0.15cm}
+
+\begin{tabularx}{\textwidth-0.25cm-0.13cm}{@{}p{0.05\textwidth}X@{}}
+\textbf{[3]} & \small Z. Qi, H. Li, \textbf{\underline{M. Islam}}, Q. Zhang, S. He, J. Wang, \textit{Isolating Recurring Execution-Dependent Abnormal Patterns on NISQ Quantum Devices}. \textbf{FSE}, 2027. [\textbf{A*}] [Submission] [\href{https://arxiv.org/abs/2604.17519}{arXiv}]
+\end{tabularx}\vspace{0.15cm}
+
+\begin{tabularx}{\textwidth-0.25cm-0.13cm}{@{}p{0.05\textwidth}X@{}}
+\textbf{[4]} & \small \textbf{\underline{M. Islam}}, J. Samiuddin, B. Boulet, \textit{ARLGOS: Adaptive Traffic Signal Control Using Reinforcement Learning and Graph Neural Networks from Camera Observations}. \textbf{Results in Engineering}, 2026. [\textbf{Q1}] [Under Revision]
+\end{tabularx}\vspace{0.15cm}
+
+        \begin{tabularx}{\textwidth-0.4cm-0.13cm}{L{3.6 cm}K{}R{8.5 cm}}
+            \faBook\hspace{0.2cm}\normalsize\textit{\textbf{Journal Articles}}
+            &
+            &
+
+        \end{tabularx}
+
+        \vspace{0.2cm}
+
+        \begin{tabularx}{\textwidth-0.25cm-0.13cm}{@{}p{0.05\textwidth}X@{}}
+            \textbf{[1]} &
+            \mbox{\textbf{\underline{M. Islam}}}, \mbox{M.J. Hasan}, \mbox{M.R.C. Mahdy}, \small\textit{CQ-CNN: A lightweight hybrid classical–quantum convolutional neural network for Alzheimer’s disease detection using 3D structural brain MRI}. \textbf{PLOS One}, 2025 [\href{https://doi.org/10.1371/journal.pone.0331870}{Paper}] [\href{https://github.com/mominul-ssv/alz-cq-cnn}{Code}] [\textbf{Q1}]
+        \end{tabularx}
+
+        \vspace{0.20cm}
+
+        \begin{tabularx}{\textwidth-0.25cm-0.13cm}{@{}p{0.05\textwidth}X@{}}
+            \textbf{[2]} &
+            \mbox{\textbf{\underline{M. Islam}}}, \mbox{H. Zunair}, \mbox{N. Mohammed}, \small\textit{CosSIF: Cosine similarity-based image filtering to overcome low inter-class variation in synthetic medical image datasets}. \textbf{Computers in Biology and Medicine}, 2024 [\href{https://doi.org/10.1016/j.compbiomed.2024.108317}{Paper}] [\href{https://github.com/mominul-ssv/cossif}{Code}] [\textbf{Q1}]
+        \end{tabularx}
+
+        \vspace{0.2cm}
+
+    \small
+    \section{Academic Service / Achievements}
+    
+        \begin{tabularx}{\textwidth-0.4cm-0.13cm}{X r}
+
+            \textbf{Peer Reviewer}, \textit{NeurIPS 2026 Workshop TAE}
+            & 2026 \\[0.1cm]
+
+            \textbf{Peer Reviewer}, 
+            \textit{Quantum Machine Intelligence},
+            \textit{International Journal of Machine Learning and Cybernetics (Q2)}, 
+            & 2026 \\[0.1cm]
+
+            \textbf{Peer Reviewer}, 
+            \textit{The Journal of Supercomputing (Q2)},  
+            \textit{SN Computer Science (Q2)}
+            & 2025 \\[0.1cm]
+            
+            \textbf{Research Collaborator}, 
+            NSU Center for Quantum Computing – country’s first dedicated quantum research facility
+            & 2025 \\[0.1cm]
+            
+            \textbf{Finalist (Top 10 of 102 teams)}, 
+            Innovation Challenge Season 13, NSU Capstone Project Showcase
+            & 2023
+
+        \end{tabularx}
+
+    \vspace{0.2cm}
+
+    \section{Test Scores}
+
+        \begin{tabularx}{\textwidth-0.4cm-0.13cm}{X r}
+
+            \vspace{-0.4cm}
+            \textbf{IELTS:}
+            \setlength{\tabcolsep}{0pt}
+            \begin{tabular}{@{}c@{\hspace{5pt}}|@{\hspace{5pt}}c@{\hspace{2pt}}c@{\hspace{2pt}}c@{\hspace{2pt}}c@{}}
+              \ibox{7.5}{Overall} &
+              \ibox{8.0}{Speaking} &
+              \ibox{8.0}{Listening} &
+              \ibox{7.0}{Reading} &
+              \ibox{6.5}{Writing}
+            \end{tabular}
+            & Nov.\ 2025\\[0.1cm]
+            
+        \end{tabularx}
+
+    \section{Technical and ML Modeling Skills}
+
+        \begin{minipage}[t]{\linewidth}
+        \begin{itemize}[left=0cm, nosep, label=$\rightarrow$]  
+            \item \textbf{Languages:} Python, C/C++
+            \vspace{0.05cm}
+            \item \textbf{Data Science \& ML Tools:} NumPy, Pandas, Matplotlib, Scikit-learn, TensorFlow, PyTorch, LangChain, PennyLane, Qiskit
+            \vspace{0.05cm}
+            \item \textbf{ML Techniques:} Contrastive Learning, RL, GNNs, LLM Fine-tuning, RAG, Multi-Agent Systems, Quantum ML
+            \vspace{0.05cm}
+            \item \textbf{Web Development:} HTML, CSS, JavaScript, SQL, Node.js, MongoDB, Mongoose ODM
+            \vspace{0.05cm}
+            \item \textbf{Other Tools:} Git, GitHub, VS Code, Colab, Kaggle, AWS, Google Cloud, Simulation Tools (Logisim, Proteus)
+        \end{itemize}
+        \end{minipage}
+
+    \vspace{0.2cm}
+
+    \section{CS / Mathematics Archive}
+
+        \hspace{0.2cm}\small [\textit{\textbf{Collection of my own handwritten notes, totaling 2,698 scanned pages (Mathematics: 2,141; Computer Science: 557).}}][\href{https://mominul-ssv.github.io/archive/notes.html}{ARCHIVE}]
+
+        \vspace{0.15cm}
+
+        \dualcolumn{
+        \small
+        \item Introduction to Linear Algebra [\href{https://drive.google.com/file/d/1r7B5NVdz1JoD2zCP1N6exDK18LAMa2Mu/view}{\footnotesize PDF-1}]
+        [\href{https://drive.google.com/file/d/1ML-yrKdbUOUSsaAeUP3XDPlTw3OPDH93/view}{\footnotesize PDF-2}]
+        \item Calculus and Analytical Geometry I
+        [\href{https://drive.google.com/file/d/1ri-3aOfSN-xEPGVd3X3sbu1PZBuD7LZK/view}{\footnotesize PDF-1}] [\href{https://drive.google.com/file/d/1efGqW81xIUaZ8nqb0Gm1DxZdH3KsW5ie/view}{\footnotesize PDF-2}] [\href{https://drive.google.com/file/d/1ejBcIF_FNop_M6NcWbcEfR20-vRyOCVF/view}{\footnotesize PDF-3}]
+        \item Calculus and Analytical Geometry II [\href{https://drive.google.com/file/d/1kNDlXVj7_rCp3J0k2u1M4J0jD__klKtc/view}{\footnotesize PDF-1}] [\href{https://drive.google.com/file/d/1d4XATAohwVcQhl1A2r4UOoTkLd1TWV3V/view}{\footnotesize PDF-2}] [\href{https://drive.google.com/file/d/1STWgDRrTcPb6JPBjp7JttrPUc0sDg6VW/view}{\footnotesize PDF-3}]
+        \item Calculus and Analytical Geometry IV [\href{https://drive.google.com/file/d/1bHh0JXyEwrhW-idzlbV7aAqU12IMS1Qz/view}{\footnotesize PDF-1}] [\href{https://drive.google.com/file/d/1q7C_UHLLR-KODVdYj1lTsdIHKQ-41uMO/view}{\footnotesize PDF-2}]
+        \item Engineering Mathematics
+        [\href{https://drive.google.com/file/d/1yMNX9X-J2mXoGhTHK2YUmW5G5ZpC_9u6/view}{\footnotesize PDF-1}] [\href{https://drive.google.com/file/d/13pDcCDb1nKc7d8ywwAKsjXA2Li9U5oLt/view}{\footnotesize PDF-2}] [\href{https://drive.google.com/file/d/1H5uG4TGzaPKSWjPyzDAewRURx4m8qJTT/view}{\footnotesize PDF-3}]}
+        {\small\item Probability and Statistics [\href{https://drive.google.com/file/d/1AMd9Tosbw2Rb-5iWIDXzQIpApNav3OI6/view}{\footnotesize PDF}]
+        \item Discrete Mathematics [\href{https://drive.google.com/file/d/150-jAuwXFqR53y8amrKuXhiW26XOi-X-/view}{\footnotesize PDF}]
+        \item Digital Logic Design [\href{https://drive.google.com/file/d/1FtQtZV4_cI_lakRA8zQFmP-79BC-MXop/view}{\footnotesize PDF}]
+        \item Computer Organization and Architecture [\href{https://drive.google.com/file/d/1Bp-XXKC6QSC2V4Q44pgAgEK1qsJFRCUP/view}{\footnotesize PDF}]
+        \item Pattern Recognition and Neural Network [\href{https://drive.google.com/file/d/1hIbbzUDBHQ6OSE1107cBeFgtT9fd5Q6J/view}{\footnotesize PDF}]}
+
+    \vspace{0.2cm}
+
+    \section{References}
+
+        \textbf{\href{http://ece.northsouth.edu/people/dr-nabeel-mohammed/}{Dr. Nabeel Mohammed}} (\textit{\href{mailto:nabeel.mohammed@northsouth.edu}{nabeel.mohammed@northsouth.edu}}), Professor, Dept. of ECE, North South University
+
+        \vspace{0.05cm}
+        \textbf{\href{https://www.linkedin.com/in/mahmudul-alam/}{Dr. Mohammad Mahmudul Alam}} (\textit{\href{mailto:mohammad.alam05@northsouth.edu}{mohammad.alam05@northsouth.edu}}), Senior Applied Scientist, Microsoft
+        
+        \vspace{0.05cm}
+        \textbf{\href{https://www.cs.tulane.edu/~wjiyuan/}{Dr. Jiyuan Wang}} (\textit{\href{mailto:wjiyuan@tulane.edu}{wjiyuan@tulane.edu}}), Assistant Professor, Dept. of Computer Science, Tulane University
+        
+\end{document}
