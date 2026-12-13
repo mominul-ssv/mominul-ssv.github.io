@@ -168,12 +168,14 @@
                     <p class="photobooth-label">NeurIPS 2026 &mdash; Atlanta, GA &mdash; Dec 9&ndash;13</p>
                     <div class="photobooth-viewer">
                         <div class="photobooth-featured" onclick="pbZoom()">
-                            <img id="pb-main" src="./assets/images/photos/neurips2026/badge.png" alt="Conference badge">
+                            <img id="pb-main" src="./assets/images/photos/neurips2026/badge.webp" alt="Conference badge">
                             <span class="pb-zoom-hint">&#128269;</span>
+                            <button class="pb-nav pb-prev" onclick="event.stopPropagation();pbStep(-1)">&#8249;</button>
+                            <button class="pb-nav pb-next" onclick="event.stopPropagation();pbStep(1)">&#8250;</button>
                         </div>
                         <div class="photobooth-strip">
                             <figure class="photobooth-thumb pb-active" onclick="pbSelect(this)" data-alt="Conference badge">
-                                <img src="./assets/images/photos/neurips2026/badge.png" alt="Conference badge" loading="lazy">
+                                <img src="./assets/images/photos/neurips2026/badge.webp" alt="Conference badge" loading="lazy">
                             </figure>
                             <figure class="photobooth-thumb" onclick="pbSelect(this)" data-alt="Venue">
                                 <img src="./assets/images/photos/neurips2026/venue.webp" alt="Venue" loading="lazy">

@@ -1807,10 +1807,14 @@ html.dark-mode body.archive-mode .footer a {
     height: 100%;
     object-fit: contain;
     display: block;
-    transition: transform 0.25s ease;
+    transition: opacity 0.12s ease, transform 0.25s ease;
 }
 
-.photobooth-featured:hover img {
+.photobooth-featured img.pb-fading {
+    opacity: 0;
+}
+
+.photobooth-featured:hover img:not(.pb-fading) {
     transform: scale(1.02);
 }
 
@@ -1822,6 +1826,36 @@ html.dark-mode body.archive-mode .footer a {
     opacity: 0.5;
     pointer-events: none;
     color: #fff;
+}
+
+.pb-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.35);
+    border: none;
+    color: #fff;
+    font-size: 1.8rem;
+    line-height: 1;
+    width: 36px;
+    height: 48px;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.15s ease, background 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pb-prev { left: 0; }
+.pb-next { right: 0; }
+
+.photobooth-featured:hover .pb-nav {
+    opacity: 1;
+}
+
+.pb-nav:hover {
+    background: rgba(0,0,0,0.6);
 }
 
 .photobooth-strip {

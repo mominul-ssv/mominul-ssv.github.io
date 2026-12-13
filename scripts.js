@@ -80,15 +80,28 @@ if (popupOverlay) {
     });
 }
 
-function pbSelect(thumb) {
+function pbSelect(thumb, skipFade) {
     const main = document.getElementById('pb-main');
     const src = thumb.querySelector('img').src;
     const alt = thumb.dataset.alt || thumb.querySelector('img').alt;
-    main.src = src;
-    main.alt = alt;
     document.querySelectorAll('.photobooth-thumb').forEach(t => t.classList.remove('pb-active'));
     thumb.classList.add('pb-active');
     thumb.scrollIntoView({behavior: 'smooth', block: 'nearest', inline: 'center'});
+    if (skipFade || main.src === src) return;
+    main.classList.add('pb-fading');
+    setTimeout(() => {
+        main.src = src;
+        main.alt = alt;
+        main.onload = () => { main.classList.remove('pb-fading'); main.onload = null; };
+        if (main.complete) { main.classList.remove('pb-fading'); }
+    }, 120);
+}
+
+function pbStep(dir) {
+    const thumbs = Array.from(document.querySelectorAll('.photobooth-thumb'));
+    const cur = thumbs.findIndex(t => t.classList.contains('pb-active'));
+    const next = (cur + dir + thumbs.length) % thumbs.length;
+    pbSelect(thumbs[next]);
 }
 
 function pbZoom() {
@@ -106,7 +119,13 @@ function closePhoto() {
 }
 
 document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') closePhoto();
+    const lb = document.getElementById('photobooth-lightbox');
+    if (lb && lb.classList.contains('open')) {
+        if (e.key === 'Escape') closePhoto();
+        return;
+    }
+    if (e.key === 'ArrowRight') pbStep(1);
+    if (e.key === 'ArrowLeft') pbStep(-1);
 });
 
 document.addEventListener("DOMContentLoaded", function () {
