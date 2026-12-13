@@ -1768,6 +1768,77 @@ html.dark-mode body.archive-mode .footer a {
     color: #58a6ff;
 }
 
+/* ########### Conference Logos ########### */
+
+.sidebar-conferences {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 2px;
+}
+
+.conf-logo-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1.5px solid #e0e0e0;
+    overflow: visible;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    background: #fff;
+}
+
+.conf-logo-link:hover {
+    border-color: #71C5E8;
+    box-shadow: 0 2px 8px rgba(113,197,232,0.25);
+}
+
+.conf-logo {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+.conf-logo-tip {
+    position: absolute;
+    left: 50px;
+    top: 50%;
+    transform: translateY(-50%);
+    white-space: nowrap;
+    background: #fff;
+    color: #333;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    z-index: 10;
+}
+
+.conf-logo-link:hover .conf-logo-tip {
+    opacity: 1;
+}
+
+html.dark-mode body.modern-theme .conf-logo-link {
+    background: #21262d;
+    border-color: #30363d;
+}
+
+html.dark-mode body.modern-theme .conf-logo-tip {
+    background: #21262d;
+    color: #c9d1d9;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+/* ########### Conference Logos ########### */
+
 /* ########### Photo Booth ########### */
 
 .photobooth {
