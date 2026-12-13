@@ -1782,8 +1782,8 @@ html.dark-mode body.archive-mode .footer a {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
+    width: 64px;
+    height: 64px;
     border-radius: 50%;
     border: 1.5px solid #e0e0e0;
     overflow: visible;
@@ -1797,8 +1797,8 @@ html.dark-mode body.archive-mode .footer a {
 }
 
 .conf-logo {
-    width: 32px;
-    height: 32px;
+    width: 50px;
+    height: 50px;
     object-fit: contain;
     border-radius: 50%;
 }
