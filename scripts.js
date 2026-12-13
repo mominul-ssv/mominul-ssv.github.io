@@ -80,6 +80,20 @@ if (popupOverlay) {
     });
 }
 
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.conf-logo-link').forEach(link => {
+        const tip = link.querySelector('.conf-logo-tip');
+        if (!tip) return;
+        link.addEventListener('mouseenter', () => {
+            const r = link.getBoundingClientRect();
+            tip.style.left = (r.right + 8) + 'px';
+            tip.style.top = (r.top + r.height / 2 - 14) + 'px';
+            tip.style.opacity = '1';
+        });
+        link.addEventListener('mouseleave', () => { tip.style.opacity = '0'; });
+    });
+});
+
 function pbSelect(thumb, skipFade) {
     const main = document.getElementById('pb-main');
     const caption = document.getElementById('pb-caption');
