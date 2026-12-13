@@ -80,6 +80,35 @@ if (popupOverlay) {
     });
 }
 
+function pbSelect(thumb) {
+    const main = document.getElementById('pb-main');
+    const src = thumb.querySelector('img').src;
+    const alt = thumb.dataset.alt || thumb.querySelector('img').alt;
+    main.src = src;
+    main.alt = alt;
+    document.querySelectorAll('.photobooth-thumb').forEach(t => t.classList.remove('pb-active'));
+    thumb.classList.add('pb-active');
+    thumb.scrollIntoView({behavior: 'smooth', block: 'nearest', inline: 'center'});
+}
+
+function pbZoom() {
+    const main = document.getElementById('pb-main');
+    const lb = document.getElementById('photobooth-lightbox');
+    document.getElementById('photobooth-lightbox-img').src = main.src;
+    document.getElementById('photobooth-lightbox-img').alt = main.alt;
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+
+function closePhoto() {
+    document.getElementById('photobooth-lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closePhoto();
+});
+
 document.addEventListener("DOMContentLoaded", function () {
     const currentPage = window.location.pathname.split("/").pop();
 

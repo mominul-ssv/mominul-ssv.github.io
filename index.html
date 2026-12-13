@@ -162,6 +162,38 @@
             </ol>
             <p class="home-pub-more"><a href="publications.html">View all publications &rarr;</a></p>
 
+            <h2 class="section-heading">&#128247; Photo Booth</h2>
+            <div class="photobooth">
+                <div class="photobooth-group">
+                    <p class="photobooth-label">NeurIPS 2026 &mdash; Atlanta, GA &mdash; Dec 9&ndash;13</p>
+                    <div class="photobooth-viewer">
+                        <div class="photobooth-featured" onclick="pbZoom()">
+                            <img id="pb-main" src="./assets/images/photos/neurips2026/badge.png" alt="Conference badge">
+                            <span class="pb-zoom-hint">&#128269;</span>
+                        </div>
+                        <div class="photobooth-strip">
+                            <figure class="photobooth-thumb pb-active" onclick="pbSelect(this)" data-alt="Conference badge">
+                                <img src="./assets/images/photos/neurips2026/badge.png" alt="Conference badge" loading="lazy">
+                            </figure>
+                            <figure class="photobooth-thumb" onclick="pbSelect(this)" data-alt="Venue">
+                                <img src="./assets/images/photos/neurips2026/venue.webp" alt="Venue" loading="lazy">
+                            </figure>
+                            <figure class="photobooth-thumb" onclick="pbSelect(this)" data-alt="SEISMOS poster (A215)">
+                                <img src="./assets/images/photos/neurips2026/poster.webp" alt="SEISMOS poster (A215)" loading="lazy">
+                            </figure>
+                            <figure class="photobooth-thumb" onclick="pbSelect(this)" data-alt="Poster session">
+                                <img src="./assets/images/photos/neurips2026/poster2.webp" alt="Poster session" loading="lazy">
+                            </figure>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="photobooth-lightbox" id="photobooth-lightbox" onclick="closePhoto()">
+                <button class="photobooth-lightbox-close" onclick="closePhoto()">&times;</button>
+                <img id="photobooth-lightbox-img" src="" alt="">
+            </div>
+
             <h2 class="section-heading">&#128269; Peer Review</h2>
             <p class="review-summary">6 reviews for 3 journals. 1 workshop.</p>
             <ul class="review-list">

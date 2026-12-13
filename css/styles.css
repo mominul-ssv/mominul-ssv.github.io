@@ -1767,3 +1767,167 @@ html.dark-mode body.archive-mode .footer {
 html.dark-mode body.archive-mode .footer a {
     color: #58a6ff;
 }
+
+/* ########### Photo Booth ########### */
+
+.photobooth {
+    margin-bottom: 8px;
+}
+
+.photobooth-group {
+    margin-bottom: 20px;
+}
+
+.photobooth-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #888;
+    margin-bottom: 10px;
+}
+
+.photobooth-viewer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.photobooth-featured {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    background: #111;
+    overflow: hidden;
+    cursor: zoom-in;
+}
+
+.photobooth-featured img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    transition: transform 0.25s ease;
+}
+
+.photobooth-featured:hover img {
+    transform: scale(1.02);
+}
+
+.pb-zoom-hint {
+    position: absolute;
+    bottom: 8px;
+    right: 10px;
+    font-size: 14px;
+    opacity: 0.5;
+    pointer-events: none;
+    color: #fff;
+}
+
+.photobooth-strip {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: #ccc transparent;
+}
+
+.photobooth-strip::-webkit-scrollbar {
+    height: 4px;
+}
+
+.photobooth-strip::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 2px;
+}
+
+.photobooth-thumb {
+    flex: 0 0 90px;
+    height: 65px;
+    margin: 0;
+    cursor: pointer;
+    overflow: hidden;
+    background: #f0f0f0;
+    border: 2px solid transparent;
+    transition: border-color 0.15s ease;
+}
+
+.photobooth-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.2s ease;
+}
+
+.photobooth-thumb:hover img {
+    transform: scale(1.08);
+}
+
+.photobooth-thumb.pb-active {
+    border-color: #71C5E8;
+}
+
+.photobooth-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    cursor: zoom-out;
+}
+
+.photobooth-lightbox.open {
+    display: flex;
+}
+
+.photobooth-lightbox img {
+    max-width: 92vw;
+    max-height: 92vh;
+    object-fit: contain;
+    cursor: default;
+}
+
+.photobooth-lightbox-close {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 2rem;
+    cursor: pointer;
+    line-height: 1;
+    opacity: 0.7;
+}
+
+.photobooth-lightbox-close:hover {
+    opacity: 1;
+}
+
+/* Dark mode */
+html.dark-mode body.modern-theme .photobooth-label {
+    color: #6e7681;
+}
+
+html.dark-mode body.modern-theme .photobooth-featured {
+    background: #0d1117;
+}
+
+html.dark-mode body.modern-theme .photobooth-thumb {
+    background: #21262d;
+    border-color: transparent;
+}
+
+html.dark-mode body.modern-theme .photobooth-thumb.pb-active {
+    border-color: #71C5E8;
+}
+
+html.dark-mode body.modern-theme .photobooth-strip::-webkit-scrollbar-thumb {
+    background: #30363d;
+}
+
+/* ########### Photo Booth ########### */
