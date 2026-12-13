@@ -82,11 +82,13 @@ if (popupOverlay) {
 
 function pbSelect(thumb, skipFade) {
     const main = document.getElementById('pb-main');
+    const caption = document.getElementById('pb-caption');
     const src = thumb.querySelector('img').src;
     const alt = thumb.dataset.alt || thumb.querySelector('img').alt;
     document.querySelectorAll('.photobooth-thumb').forEach(t => t.classList.remove('pb-active'));
     thumb.classList.add('pb-active');
     thumb.scrollIntoView({behavior: 'smooth', block: 'nearest', inline: 'center'});
+    if (caption) caption.innerHTML = thumb.dataset.caption || alt;
     if (skipFade || main.src === src) return;
     main.classList.add('pb-fading');
     setTimeout(() => {
